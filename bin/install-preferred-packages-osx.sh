@@ -30,6 +30,7 @@ brew update
 brew install \
     ack \
     bash-completion \
+    coreutils \
     ctags \
     fd \
     git \
