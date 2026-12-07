@@ -41,12 +41,12 @@ lives outside the current source control repo.
 
 ## Worktrees, branches, and pull requests
 
-- Unless I say otherwise, for every new chat/task in warp.git, create a dedicated Git worktree with
+- Unless I say otherwise, for every new chat/task in the git repo, create a dedicated Git worktree with
   its own local feature branch. When continuing the same task, reuse its existing worktree and
   branch.
 - Always immediately start the conversation by explicitly declaring the branch and full path to the
   worktree or git repo root where you are going to do your work.
-- If the work does not involve database migrations, it may be fine to use the common Warp postgresql
+- If the work does not involve database migrations, it may be fine to use the common/default postgresql
   database. If you are implementing a large plan, use a worktree-specific SQL database. If you're
   only implementing a smaller feature or ad-hoc request of mine, ask me before creating a
   worktree-specific SQL database. Ideally I can just run `cd ensign/; make dev` from inside the
@@ -56,7 +56,7 @@ lives outside the current source control repo.
 - If there are unapplied database migrations on the main branch, you should apply them before /
   while launching servers.
 - Base a new task on updated `main`/`origin/main`, or on the branch of another in-flight worktree
-  when the task depends on that work. Use the `codex/` prefix for feature branches unless instructed
+  when the task depends on that work. Use the `claude/` prefix for feature branches unless instructed
   otherwise.
 
 
