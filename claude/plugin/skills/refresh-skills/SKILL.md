@@ -7,7 +7,7 @@ description: Refresh the user's installed local Codex or Claude Code plugins, ve
 
 Refresh the user's installed local plugins from their source directories. This request authorizes refreshing those plugins; it does not authorize updating their Git repositories, changing unrelated plugins, or restarting the running client.
 
-Follow the section for the client you are running in: **Codex instructions** or **Claude instructions**. Then follow **Make the skills usable now**.
+Follow the section for the client you are running in: **Codex instructions** or **Claude instructions**. In Codex, then follow **Make the skills usable now**.
 
 ## Codex instructions
 
@@ -18,15 +18,9 @@ Follow the section for the client you are running in: **Codex instructions** or 
 
 ## Claude instructions
 
-Claude Code runs plugins from a snapshot copied into `~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/`, so source edits are invisible until that snapshot is refreshed.
+Local folder plugins load directly from their source folders, so there is nothing for you to refresh. Tell the user to run `/reload-plugins` and then `/reload-skills`; only the user can type them. Do not run `claude plugin update` or edit the plugin cache.
 
-1. Run `claude plugin marketplace list` and `claude plugin list --json`. Unless the user names a narrower scope, target installed, enabled plugins whose marketplace has a local `directory` source. Resolve each plugin's source from the marketplace catalog at `.claude-plugin/marketplace.json`, relative to the marketplace root (`~/.claude/plugins/known_marketplaces.json` records each `installLocation`).
-2. Report missing or disabled targets rather than silently installing or enabling them. Do not substitute an unrelated plugin with the same name.
-3. Run `claude plugin marketplace update <marketplace>` to re-read the catalog, then `claude plugin update <plugin>@<marketplace>` for each target. Do not manually edit cached skill files or bump source versions just to refresh. Updating does not apply to the running session.
-4. Use the `installPath` in `claude plugin list --json` to verify that the source `skills/` tree and resources match the installed copy, including the set of `SKILL.md` paths. If they still differ, report the differences; do not claim a successful refresh from the command's exit status alone, and do not remove and reinstall the plugin without asking. Continue independently refreshable targets if one fails.
-5. Skills with `disable-model-invocation: true` are intentionally absent from the model's skill list. Count them as present when they exist in the installed copy.
-
-## Make the skills usable now
+## Make the skills usable now (Codex)
 
 Read the installed skills' frontmatter names and descriptions to discover additions and changes in this chat. Treat those entries as available candidates and read the appropriate `SKILL.md` before applying one. Load supporting references only when needed.
 
