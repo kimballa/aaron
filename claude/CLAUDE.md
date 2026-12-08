@@ -13,6 +13,8 @@
 * With code, less is more. If I ask you to fix a bug, apply the most targeted fix.
 * Trivial frontend tweaks (text updates, CSS, etc) do not justify adding tests.
 * When writing bash scripts, do not write tests for the scripts unless I explicitly ask for it.
+* When authoring new skills, they are for everyone. Write "When the user approves, do..." rather
+  than referring to me. (wrong: "When Aaron approves, do...")
 
 ## Review feedback shorthand
 
