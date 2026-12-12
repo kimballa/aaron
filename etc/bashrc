@@ -123,11 +123,34 @@ if [ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]; then
 fi
 
 # Permanent bash history collection
-HOSTNAME=$(hostname -s)
-# shellcheck disable=SC2089 # intentionally literal; expanded again when PROMPT_COMMAND runs.
-PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND ; }"'echo $$ $USER \ "$(history 1)" >> ~/.bash_permanent_history.$HOSTNAME'
+permanent_history_file="$HOME/.bash_permanent_history.$(hostname -s)"
+function record_permanent_history {
+  local entry search_command
+  entry=$(HISTTIMEFORMAT='' builtin history 1)
+  search_command='^[[:blank:]]*[0-9]+[ *]+(ghs|global_history)([[:blank:];|&<>]|$)'
+  # The first prompt sees previously loaded history. Ignored commands leave it unchanged.
+  if [[ ${permanent_history_last_entry+x} && $entry != "$permanent_history_last_entry" &&
+        ! $entry =~ $search_command ]]; then
+    (umask 077; printf '%s %s \\ %s\n' "$$" "$USER" "$entry" >> "$permanent_history_file")
+  fi
+  permanent_history_last_entry=$entry
+}
+
+# Remove the old hook if this shell inherited it or is reloading this file.
+# shellcheck disable=SC2016 # Match the literal text stored in PROMPT_COMMAND.
+legacy_history_hook='echo $$ $USER \ "$(history 1)" >> ~/.bash_permanent_history.$HOSTNAME'
+PROMPT_COMMAND=${PROMPT_COMMAND//"$legacy_history_hook"/:}
+unset legacy_history_hook
+case "; $PROMPT_COMMAND;" in
+  *'; record_permanent_history;'*) ;;
+  *) PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }record_permanent_history" ;;
+esac
+export -n PROMPT_COMMAND
+
 function global_history {
-  grep --text --color "$*" ~/.bash_permanent_history."$HOSTNAME" | tail -"$LINES"
+  if [ -f "$permanent_history_file" ]; then
+    grep --text --color -e "$*" "$permanent_history_file" | tail -n "${LINES:-24}"
+  fi
 }
 # 'ghs' for Global History Search.
 alias ghs='global_history'
@@ -246,8 +269,6 @@ function ifok {
 export PS1
 export EDITOR=vim
 export PATH="$HOME/bin:$HOME/src/aaron/bin:$HOME/.local/bin:$HOME/share/bin:$HOME/.local/share/bin:$PATH"
-# shellcheck disable=SC2090 # PROMPT_COMMAND is read by bash itself, not passed to subprocesses.
-export PROMPT_COMMAND
 
 # Do we have personal bash completion scripts? Source them all.
 compl_dir="$HOME/.local/share/bash_completion.d"
@@ -310,7 +331,7 @@ fi
 export LSCOLORS='HxGxfxfxcxDxDxxcxcHcHx'
 
 # Load rust package environment
-if [ -d "$HOME/.cargo" ]; then
+if [ -d "$HOME/.cargo" -a -f "$HOME/.cargo/env" ]; then
   # shellcheck disable=SC1091
   source "$HOME/.cargo/env"
 fi
