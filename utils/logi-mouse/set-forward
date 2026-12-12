@@ -1,0 +1,11 @@
+#!/bin/sh
+# Set or restore one assignment in the selected mouse's onboard profile.
+set -eu
+
+if [ "$#" -eq 2 ] || { [ "$#" -eq 4 ] && [ "$3" = --restore ]; }; then
+    umask 077
+    LOGI_MOUSE_BACKUP_DIR=${LOGI_MOUSE_BACKUP_DIR:-${XDG_STATE_HOME:-"$HOME/.local/state"}/logi-mouse}
+    export LOGI_MOUSE_BACKUP_DIR
+    mkdir -p -- "$LOGI_MOUSE_BACKUP_DIR"
+fi
+exec "$(dirname -- "$0")/logi-mouse" set-forward "$@"

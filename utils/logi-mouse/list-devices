@@ -1,0 +1,5 @@
+#!/bin/sh
+# List wired Logitech mice that expose onboard profiles.
+set -eu
+
+exec "$(dirname -- "$0")/logi-mouse" list "$@"

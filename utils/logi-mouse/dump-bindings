@@ -1,0 +1,5 @@
+#!/bin/sh
+# Print the selected mouse's active onboard button assignments.
+set -eu
+
+exec "$(dirname -- "$0")/logi-mouse" dump "$@"
