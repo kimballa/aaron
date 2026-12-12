@@ -11,6 +11,8 @@
   to reset the local db, just run the `make` commands to wipe and rebuild the db. It should take no
   more time than if I switch to the console and run it myself.
 * With code, less is more. If I ask you to fix a bug, apply the most targeted fix.
+* Keep existing comments, headings, and names as written unless the requested change makes them
+  inaccurate or requires changing them.
 * Trivial frontend tweaks (text updates, CSS, etc) do not justify adding tests.
 * When writing bash scripts, do not write tests for the scripts unless I explicitly ask for it.
 * When authoring new skills, they are for everyone. Write "When the user approves, do..." rather
