@@ -24,6 +24,11 @@ typedef struct {
 
 static const uint8_t forward_binding[BUTTON_SIZE] = {0x80, 0x01, 0x00, 0x10};
 
+/* Sectors from 0x0100 are read-only factory profiles; they carry no checksum. */
+static bool is_factory_sector(uint16_t sector) {
+    return sector >= 0x0100;
+}
+
 static uint16_t read_u16(const uint8_t *data) {
     return (uint16_t)data[0] << 8 | data[1];
 }
@@ -167,7 +172,8 @@ static bool load_active_profile(Mouse *mouse, uint8_t feature, Profile *profile)
         return false;
     }
     if (!read_sector(mouse, feature, profile->sector, profile->bytes)) return false;
-    if (profile_crc(profile->bytes) != read_u16(profile->bytes + PROFILE_SIZE - 2)) {
+    if (!is_factory_sector(profile->sector) &&
+        profile_crc(profile->bytes) != read_u16(profile->bytes + PROFILE_SIZE - 2)) {
         fputs("The active profile checksum failed.\n", stderr);
         return false;
     }
@@ -201,8 +207,8 @@ static void describe_binding(const uint8_t *binding) {
 }
 
 static void dump_bindings(const Profile *profile) {
-    printf("Active onboard sector 0x%04x (format %u, checksum verified)\n",
-           profile->sector, profile->format);
+    printf("Active onboard sector 0x%04x (format %u, %s)\n", profile->sector, profile->format,
+           is_factory_sector(profile->sector) ? "factory profile, read-only" : "checksum verified");
     const char *names[] = {"Normal bindings", "G-Shift bindings"};
     for (size_t layer = 0; layer < 2; layer++) {
         puts(names[layer]);
@@ -297,7 +303,7 @@ static bool change_binding(Mouse *mouse, uint8_t feature, const Profile *profile
         fputs("Slots 1 to 3 are reserved for the primary mouse buttons.\n", stderr);
         return false;
     }
-    if (profile->sector >= 0x0100) {
+    if (is_factory_sector(profile->sector)) {
         fputs("The active profile is a factory profile. Activate a writable user profile first.\n", stderr);
         return false;
     }
