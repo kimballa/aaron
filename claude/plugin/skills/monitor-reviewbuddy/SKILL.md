@@ -11,18 +11,19 @@ Work through the findings for the user's PR. Use ReviewBuddy MCP for review feed
 
 Invoke `/aaron:monitor-reviewbuddy <PR>`. Use the configured `reviewbuddy` MCP server. If the tools are deferred, search for them with ToolSearch.
 
-- Call `mcp__reviewbuddy__latest_analysis` and `mcp__reviewbuddy__list_issues` with the PR URL or `owner/repo#number` as `pr`. Request `openOnly: true` and `sortByPriority: "asc"` for issues.
+- Call `mcp__reviewbuddy__add_pr` with the PR URL or `owner/repo#number` as `pr` before reading feedback. Continue if ReviewBuddy already tracks it. If registration fails, report the error.
+- Call `mcp__reviewbuddy__latest_analysis` and `mcp__reviewbuddy__list_issues` with the same `pr`. Request `openOnly: true` and `sortByPriority: "asc"` for issues.
 - Use `mcp__reviewbuddy__list_subagents` with `includeReports: true` when a specialist report or its run status matters.
 - Follow the shared loop below.
 
 ## Shared loop
 
-1. Confirm the PR's remote head SHA and find its local branch or worktree. Read the ReviewBuddy analysis and open issues. Compare `head_sha` and `last_reviewed_sha` with the remote head. For specialist reports, compare `report_head_sha` too. ReviewBuddy can show old feedback while a follow-up is running.
+1. Confirm the PR's remote head SHA and find its local branch or worktree. Poll the ReviewBuddy analysis and open issues until both `head_sha` and `last_reviewed_sha` match the remote head. For specialist reports, check `report_head_sha` too. If you cannot get current feedback, report what is blocking the review before acting on any findings.
 2. Verify reported findings against the current source and any prior fixes. Address actionable findings, run the repository's required checks, and commit and push the fixes to the existing PR branch. If the same feedback remains valid after an earlier fix, keep it in scope.
 3. Record the pushed head. Poll ReviewBuddy MCP for a fresh analysis and issue changes on that head. Allow the automatic follow-up to run or use ReviewBuddy's Sync for the PR if a refresh is needed. Check CI for the same head. Treat feedback on an older commit as historical evidence until the current review is ready.
-4. Repeat when refreshed feedback is actionable or CI fails because of the change. Finish when ReviewBuddy has reviewed the current head and has no outstanding actionable feedback, and CI for that head is green. Report the PR, final commit, fixes, and check results. If progress is blocked, state exactly what is pending or unavailable.
+4. Repeat when refreshed feedback is actionable or CI fails because of the change. Finish when ReviewBuddy has reviewed the current head, there is no outstanding actionable feedback, and all configured CI checks for that head pass. If the repository has no configured CI, report that. Report the PR, final commit, fixes, and check results. If progress is blocked, state exactly what is pending or unavailable.
 
-The ReviewBuddy server is read-only. Use it to confirm the review result and issue status. The loop updates the user's existing PR branch through Git.
+ReviewBuddy must be running to register the PR. If `add_pr` is unavailable, check that the configured MCP server supports it and is registered with `--allow-add-pr`. The loop updates the user's existing PR branch through Git.
 
 ## Codex translation
 
