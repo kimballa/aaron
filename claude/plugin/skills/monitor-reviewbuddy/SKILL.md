@@ -18,12 +18,12 @@ Invoke `/aaron:monitor-reviewbuddy <PR>`. Use the configured `reviewbuddy` MCP s
 
 ## Shared loop
 
-1. Confirm the PR's remote head SHA and find its local branch or worktree. Read the ReviewBuddy analysis and open issues. Compare `head_sha` and `last_reviewed_sha` with the remote head. For specialist reports, compare `report_head_sha` too. If the first look or follow-up is still running, wait for feedback on the current head.
+1. Confirm the PR's remote head SHA and find its local branch or worktree. Poll the ReviewBuddy analysis and open issues until both `head_sha` and `last_reviewed_sha` match the remote head. For specialist reports, check `report_head_sha` too. If you cannot get current feedback, report what is blocking the review before acting on any findings.
 2. Verify reported findings against the current source and any prior fixes. Address actionable findings, run the repository's required checks, and commit and push the fixes to the existing PR branch. If the same feedback remains valid after an earlier fix, keep it in scope.
 3. Record the pushed head. Poll ReviewBuddy MCP for a fresh analysis and issue changes on that head. Allow the automatic follow-up to run or use ReviewBuddy's Sync for the PR if a refresh is needed. Check CI for the same head. Treat feedback on an older commit as historical evidence until the current review is ready.
-4. Repeat when refreshed feedback is actionable or CI fails because of the change. Finish when ReviewBuddy has reviewed the current head and has no outstanding actionable feedback, and CI for that head is green. Report the PR, final commit, fixes, and check results. If progress is blocked, state exactly what is pending or unavailable.
+4. Repeat when refreshed feedback is actionable or CI fails because of the change. Finish when ReviewBuddy has reviewed the current head, there is no outstanding actionable feedback, and all configured CI checks for that head pass. If the repository has no configured CI, report that. Report the PR, final commit, fixes, and check results. If progress is blocked, state exactly what is pending or unavailable.
 
-ReviewBuddy must be running to register the PR. The loop updates the user's existing PR branch through Git.
+ReviewBuddy must be running to register the PR. If `add_pr` is unavailable, check that the configured MCP server supports it and is registered with `--allow-add-pr`. The loop updates the user's existing PR branch through Git.
 
 ## Codex translation
 
