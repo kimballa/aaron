@@ -25,7 +25,7 @@ Invoke `/aaron:monitor-reviewbuddy <PR>`. Use the configured `reviewbuddy` MCP s
 4. Record the pushed head. Poll ReviewBuddy MCP for a fresh analysis and issue changes on that head. Allow the automatic follow-up to run or use ReviewBuddy's Sync for the PR if a refresh is needed. Check CI for the same head. Treat feedback on an older commit as historical evidence until the current review is ready.
 5. Repeat when refreshed feedback is actionable or CI fails because of the change. Finish when ReviewBuddy has reviewed the current head, there is no outstanding actionable feedback other than disputes left for the user, and all configured CI checks for that head pass. If the repository has no configured CI, report that. Report the PR, final commit, fixes, disputed findings and their outcomes, and check results. If progress is blocked, state exactly what is pending or unavailable.
 
-ReviewBuddy must be running to register the PR. If `add_pr` is unavailable, check that the configured MCP server supports it and is registered with `--allow-add-pr`. The same flag enables `respond_to_issue`. If that tool is missing, report disputed findings to the user instead. The loop updates the user's existing PR branch through Git.
+ReviewBuddy must be running to register the PR or respond to an issue. If `respond_to_issue` is missing, report disputed findings to the user instead. The loop updates the user's existing PR branch through Git.
 
 ## Codex translation
 
