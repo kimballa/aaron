@@ -6,6 +6,7 @@
 [core]
   editor = vim
   whitespace = trailing-space,space-before-tab
+  excludesFile = ~/src/aaron/etc/gitignore_global
 [diff]
   mnemonicprefix = true
 [push]
