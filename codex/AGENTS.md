@@ -26,6 +26,7 @@ the Codex harness or GitHub PRs:
 - `dd`: delete this line.
 - `ds`: delete this sentence.
 - `dp`: delete this paragraph.
+- `ddna` : delete this graf; this is not "architecture."
 - `trim`: significantly shorten the sentence or paragraph, as aggressively as
   possible within the local context. Often delete text after a semicolon through
   the end of the sentence, or remove a subordinate clause set off by em dashes,
