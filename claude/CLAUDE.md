@@ -15,6 +15,8 @@
 * When writing bash scripts, do not write tests for the scripts unless I explicitly ask for it.
 * When authoring new skills, they are for everyone. Write "When the user approves, do..." rather
   than referring to me. (wrong: "When Aaron approves, do...")
+* Search with `git grep -nIP`, not `git grep -E`. On macOS, `-E` uses the system regex engine, which
+  can consume many GB of memory on large files. `-P` uses PCRE, and `-I` skips binary files.
 
 ## Review feedback shorthand
 
